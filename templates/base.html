@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {% load static %}
+    <title>{% block title %}Eltoukhy Learning Factory{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Learning Factory Center home">
+          <span class="brand-mark">LF</span>
+        </a>
+
+        <form class="site-search" action="/" method="get" role="search">
+          <label class="sr-only" for="site-search-input">Search the site</label>
+          <input
+            id="site-search-input"
+            name="q"
+            type="search"
+            placeholder="Search programs, labs, people"
+          />
+        </form>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/students/">Students</a>
+          <a href="#equipment">Equipment</a>
+          <a href="#enterprise">Enterprise</a>
+          <a href="/about/">About</a>
+        </nav>
+      </header>
+
+      <main class="site-main">{% block content %}{% endblock %}</main>
+
+      <footer class="site-footer">
+        <div class="footer-left">
+          <a
+            class="brand footer-brand"
+            href="https://sse.aucegypt.edu"
+            aria-label="Learning Factory Center home"
+          >
+            <img
+              class="brand-logo"
+              src="{% static 'img/AUClogo.png' %}"
+              alt="AUC logo"
+            />
+          </a>
+
+          <div class="footer-social" aria-label="Social media links">
+            <a
+              href="https://www.linkedin.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4.98 3.5C4.98 4.88 3.94 6 2.4 6S-.18 4.88-.18 3.5 1 1 2.4 1s2.58 1.12 2.58 2.5ZM.2 23.25h4.4V7.9H.2v15.35Zm7.2-15.35h4.22v2.1h.06c.59-1.12 2.05-2.3 4.22-2.3 4.51 0 5.34 2.97 5.34 6.84v8.7h-4.4v-7.7c0-1.84-.03-4.21-2.57-4.21-2.58 0-2.97 2.02-2.97 4.09v7.82H7.4V7.9Z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6Zm0 2a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H7Zm5 3.5A5.5 5.5 0 1 1 6.5 12 5.5 5.5 0 0 1 12 6.5Zm0 2A3.5 3.5 0 1 0 15.5 12 3.5 3.5 0 0 0 12 8.5ZM18 5.75a1.25 1.25 0 1 1-1.25 1.25A1.25 1.25 0 0 1 18 5.75Z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://x.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="X"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M18.9 2H22l-6.8 7.77L23 22h-6.8l-5.32-6.98L4.76 22H1.6l7.38-8.43L1 2h6.96l4.8 6.34L18.9 2Zm-1.2 18h1.72L7.02 3.87H5.18L17.7 20Z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.youtube.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="YouTube"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M21.8 7.2a3.05 3.05 0 0 0-2.15-2.16C17.77 4.5 12 4.5 12 4.5s-5.77 0-7.65.54A3.05 3.05 0 0 0 2.2 7.2 31.7 31.7 0 0 0 1.7 12a31.7 31.7 0 0 0 .5 4.8 3.05 3.05 0 0 0 2.15 2.16c1.88.54 7.65.54 7.65.54s5.77 0 7.65-.54a3.05 3.05 0 0 0 2.15-2.16 31.7 31.7 0 0 0 .5-4.8 31.7 31.7 0 0 0-.5-4.8ZM10.2 15.3V8.7L15.7 12l-5.5 3.3Z"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <p class="footer-credits">© The American University in Cairo</p>
+        </div>
+
+        <div class="footer-right">
+          <p class="footer-label">What we do</p>
+          <p>{% lorem 1 %}</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

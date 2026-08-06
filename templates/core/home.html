@@ -1,0 +1,54 @@
+{% extends 'base.html' %} {% block title %}Eltoukhy Learning Factory{% endblock %}
+{% block content %}
+<section
+  class="landing-hero stack-section landing-hero--{{ hero_image.variant }}"
+  aria-label="Learning Factory highlight"
+>
+  <div class="landing-hero__image" aria-hidden="true"></div>
+  <div class="landing-hero__overlay">
+    <p class="eyebrow">{{ hero_image.eyebrow }}</p>
+    <h1>{{ hero_image.title }}</h1>
+    <p class="lead">{{ hero_image.caption }}</p>
+  </div>
+</section>
+
+<section class="quick-links stack-section" id="events">
+  <div class="section-intro">
+    <h2>Events</h2>
+  </div>
+  <div class="quick-links-grid">
+    {% for link in event_links %}
+    <a class="quick-link-card" href="{{ link.href }}">
+      <div
+        class="quick-link-card__image quick-link-card__image--{{ link.variant }}"
+        aria-hidden="true"
+      ></div>
+      <span class="quick-link-kicker">{{ link.kicker }}</span>
+      <strong>{{ link.title }}</strong>
+      <p>{{ link.description }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="project-gallery stack-section" id="projects">
+  <div class="section-intro">
+    <h2>Previous projects</h2>
+  </div>
+  <div class="project-grid">
+    {% for project in previous_projects %}
+    <article class="project-card">
+      <div
+        class="project-card__visual project-card__visual--{{ forloop.counter }}"
+      ></div>
+      <div class="project-card__body">
+        <span class="project-category">{{ project.category }}</span>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

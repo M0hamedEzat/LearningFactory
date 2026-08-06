@@ -1,0 +1,157 @@
+{% extends 'base.html' %} {% block title %}
+Students | Learning Factory Center{%endblock %} {% block content %}
+<section class="page-hero page-hero--students">
+  <div class="page-hero__media" aria-hidden="true"></div>
+  <div class="page-hero__content">
+    <p class="eyebrow">{{ page_hero.eyebrow }}</p>
+    <h1>{{ page_hero.title }}</h1>
+    <p class="lead">{{ page_hero.subtitle }}</p>
+    <p class="page-hero__summary">{{ page_hero.summary }}</p>
+  </div>
+</section>
+
+<section class="stack-section students-intro" id="using-the-factory">
+  <div class="section-intro section-intro--compact">
+    <h2>Using the Learning Factory</h2>
+  </div>
+
+  <div class="info-grid info-grid--three">
+    {% for card in access_cards %}
+    <article class="info-card">
+      <h3>{{ card.title }}</h3>
+      <p>{{ card.body }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stack-section students-actions" id="student-tools">
+  <div class="section-intro section-intro--compact">
+    <h2>Student paths</h2>
+  </div>
+
+  <div class="action-grid">
+    {% for action in student_actions %}
+    <a class="action-card" href="{{ action.href }}">
+      <strong>{{ action.title }}</strong>
+      <p>{{ action.body }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stack-section students-tour">
+  <div class="section-intro section-intro--compact">
+    <h2>See the space before you go</h2>
+  </div>
+
+  <div class="tour-panel">
+    <div class="tour-panel__visual" aria-hidden="true"></div>
+    <div class="tour-panel__copy">
+      <p>
+        Use this area for a short embedded tour, a walkthrough video, or a
+        featured photo set that helps new students understand the facility.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="stack-section students-training" id="training">
+  <div class="section-intro section-intro--compact">
+    <p class="eyebrow">Get trained</p>
+    <h2>Follow the basic path before using tools</h2>
+  </div>
+
+  <div class="split-layout">
+    <div class="split-card">
+      <h3>Training checklist</h3>
+      <ol class="step-list">
+        {% for step in training_steps %}
+        <li>{{ step }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div class="split-card split-card--accent">
+      <h3>What to expect</h3>
+      <p>
+        Training is designed to be practical and short, with more specialized
+        instruction added when you move into a specific shop or machine area.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="stack-section students-equipment" id="equipment">
+  <div class="section-intro section-intro--compact">
+    <p class="eyebrow">Equipment</p>
+    <h2>Tools and spaces you will use most</h2>
+  </div>
+
+  <div class="info-grid info-grid--three">
+    {% for item in equipment_cards %}
+    <article class="info-card info-card--soft">
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.note }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stack-section students-support" id="support">
+  <div class="section-intro section-intro--compact">
+    <p class="eyebrow">Support programs</p>
+    <h2>Built around class projects and longer pathways</h2>
+  </div>
+
+  <div class="support-grid">
+    {% for item in program_support %}
+    <article class="support-card">
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.body }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stack-section students-forms" id="forms">
+  <div class="section-intro section-intro--compact">
+    <p class="eyebrow">Forms & legal</p>
+    <h2>Read the basics before your first build session</h2>
+  </div>
+
+  <div class="split-layout">
+    <div class="split-card">
+      <h3>What to check</h3>
+      <ul class="feature-list feature-list--tight">
+        <li>Facility rules and allowed materials</li>
+        <li>Any required approvals or sign-offs</li>
+        <li>Insurance, release, or safety forms</li>
+        <li>Special guidance for team and class projects</li>
+      </ul>
+    </div>
+    <div class="split-card">
+      <h3>Micro-credentials</h3>
+      <p>
+        Short, focused credentials can help you build specific skills and unlock
+        additional equipment or project areas over time.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="stack-section students-mission" id="about">
+  <div class="section-intro section-intro--compact">
+    <p class="eyebrow">What we do</p>
+    <h2>Why the Learning Factory exists</h2>
+  </div>
+
+  <div class="info-grid info-grid--two">
+    {% for item in mission_cards %}
+    <article class="mission-card">
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.body }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

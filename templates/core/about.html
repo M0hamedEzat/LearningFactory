@@ -1,0 +1,141 @@
+{% extends 'base.html' %} {% block title %}About | Eltoukhy Learning Factory
+{%endblock %} {% block content %}
+<section
+  class="page-hero page-hero--about"
+  aria-label="About the Learning Factory"
+>
+  <div
+    class="page-hero__media page-hero__media--about"
+    aria-hidden="true"
+  ></div>
+  <div class="page-hero__content">
+    <p class="eyebrow">{{ hero.eyebrow }}</p>
+    <h1>{{ hero.title }}</h1>
+    <p class="lead">{{ hero.subtitle }}</p>
+    <p class="page-hero__summary">{{ hero.summary }}</p>
+  </div>
+</section>
+
+<section class="stack-section about-intro" id="introduction">
+  <div class="section-intro section-intro--compact">
+    <p class="eyebrow">Introduction</p>
+    <h2>Who we are</h2>
+  </div>
+  <div class="info-grid info-grid--two">
+    {% for point in introduction_points %}
+    <article class="info-card">
+      <p>{{ point }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stack-section about-faculty" id="faculty">
+  <div class="section-intro section-intro--compact">
+    <p class="eyebrow">Who are we</p>
+    <h2>Faculty and leadership</h2>
+  </div>
+  <div class="faculty-grid">
+    {% for member in faculty_members %}
+    <article class="faculty-card">
+      <div class="faculty-card__avatar" aria-hidden="true"></div>
+      <div class="faculty-card__body">
+        <span class="faculty-role">{{ member.role }}</span>
+        <h3>{{ member.name }}</h3>
+        <p>{{ member.focus }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stack-section about-facilities" id="facilities">
+  <div class="section-intro section-intro--compact">
+    <p class="eyebrow">Facilities</p>
+    <h2>Spaces students use most</h2>
+  </div>
+  <div class="info-grid info-grid--two">
+    {% for item in facilities %}
+    <article class="support-card">
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.body }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stack-section about-hours" id="hours">
+  <div class="section-intro section-intro--compact">
+    <p class="eyebrow">Hours</p>
+    <h2>When the center is open</h2>
+  </div>
+  <div class="hours-card">
+    {% for slot in hours %}
+    <div class="hours-row">
+      <span>{{ slot.day }}</span>
+      <strong>{{ slot.time }}</strong>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stack-section about-tas" id="tas">
+  <div class="section-intro section-intro--compact">
+    <p class="eyebrow">TAs</p>
+    <h2>Student support staff</h2>
+  </div>
+  <div class="info-grid info-grid--three">
+    {% for item in tas %}
+    <article class="mission-card">
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.body }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stack-section about-training" id="training">
+  <div class="section-intro section-intro--compact">
+    <p class="eyebrow">Training</p>
+    <h2>How to get started safely</h2>
+  </div>
+  <div class="split-layout">
+    <div class="split-card">
+      <h3>Training path</h3>
+      <ol class="step-list">
+        {% for item in training %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div class="split-card split-card--accent">
+      <h3>Why training matters</h3>
+      <p>
+        It keeps people safe, protects equipment, and gives students the
+        confidence to work independently in the right spaces.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="stack-section about-contact" id="contact">
+  <div class="section-intro section-intro--compact">
+    <p class="eyebrow">Contact Us</p>
+    <h2>Reach the center</h2>
+  </div>
+  <div class="contact-panel">
+    <div class="contact-panel__item">
+      <span>Email</span>
+      <strong>{{ contact.email }}</strong>
+    </div>
+    <div class="contact-panel__item">
+      <span>Phone</span>
+      <strong>{{ contact.phone }}</strong>
+    </div>
+    <div class="contact-panel__item">
+      <span>Location</span>
+      <strong>{{ contact.location }}</strong>
+    </div>
+  </div>
+</section>
+{% endblock %}
