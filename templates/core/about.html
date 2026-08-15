@@ -4,15 +4,24 @@
   class="page-hero page-hero--about"
   aria-label="About the Learning Factory"
 >
-  <div
-    class="page-hero__media page-hero__media--about"
-    aria-hidden="true"
-  ></div>
+  <div class="page-hero__media page-hero__media--about">
+    <p class="page-hero__story">
+      The Eltoukhy Learning Factory provides a unique and collaborative learning
+      environment for students at the American University in Cairo (AUC). This
+      state-of-the-art facility, the first of its kind in Egypt, brings together
+      students, faculty, entrepreneurs, and industry professionals to foster
+      innovation and entrepreneurship. The goal is to help students strengthen
+      their multi-disciplinary and problem-solving skills, preparing them for
+      successful careers in diverse professional sectors. This innovative
+      teaching and workshop environment is made possible through the generous
+      support of AUC Trustee Atef Helmy Eltoukhy '74 and Fofa Eltoukhy.
+    </p>
+  </div>
   <div class="page-hero__content">
     <p class="eyebrow">{{ hero.eyebrow }}</p>
     <h1>{{ hero.title }}</h1>
-    <p class="lead">{{ hero.subtitle }}</p>
-    <p class="page-hero__summary">{{ hero.summary }}</p>
+    <p class="lead"></p>
+    <p class="page-hero__summary"></p>
   </div>
 </section>
 
@@ -79,44 +88,7 @@
   </div>
 </section>
 
-<section class="stack-section about-tas" id="tas">
-  <div class="section-intro section-intro--compact">
-    <p class="eyebrow">TAs</p>
-    <h2>Student support staff</h2>
-  </div>
-  <div class="info-grid info-grid--three">
-    {% for item in tas %}
-    <article class="mission-card">
-      <h3>{{ item.name }}</h3>
-      <p>{{ item.body }}</p>
-    </article>
-    {% endfor %}
-  </div>
-</section>
 
-<section class="stack-section about-training" id="training">
-  <div class="section-intro section-intro--compact">
-    <p class="eyebrow">Training</p>
-    <h2>How to get started safely</h2>
-  </div>
-  <div class="split-layout">
-    <div class="split-card">
-      <h3>Training path</h3>
-      <ol class="step-list">
-        {% for item in training %}
-        <li>{{ item }}</li>
-        {% endfor %}
-      </ol>
-    </div>
-    <div class="split-card split-card--accent">
-      <h3>Why training matters</h3>
-      <p>
-        It keeps people safe, protects equipment, and gives students the
-        confidence to work independently in the right spaces.
-      </p>
-    </div>
-  </div>
-</section>
 
 <section class="stack-section about-contact" id="contact">
   <div class="section-intro section-intro--compact">

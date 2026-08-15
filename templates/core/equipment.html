@@ -1,0 +1,186 @@
+{% extends 'base.html' %} {% block title %}Equipment | Learning Factory Center{% endblock %} {% block content %}
+<section class="equipment-page" aria-label="Equipment catalogue">
+  <div class="equipment-page__header">
+    <h1>Machine catalogue</h1>
+  </div>
+
+  <div class="equipment-toolbar" aria-label="Equipment search and filters">
+    <label class="equipment-search" for="equipment-search">
+      <span>Search</span>
+      <input
+        id="equipment-search"
+        type="search"
+        placeholder="Search equipment..."
+      />
+    </label>
+
+    <div
+      class="equipment-filters"
+      role="tablist"
+      aria-label="Filter machines by technology"
+    >
+      <button type="button" class="filter-btn is-active" data-filter="all">
+        All
+      </button>
+      <button type="button" class="filter-btn" data-filter="3D Printing">
+        3D Printing
+      </button>
+      <button type="button" class="filter-btn" data-filter="Laser Cutting">
+        Laser Cutting
+      </button>
+    </div>
+  </div>
+
+  <div class="equipment-grid" id="equipment-grid">
+    {% for machine in equipment %}
+    <article
+      class="equipment-card"
+      data-name="{{ machine.name|lower }}"
+      data-technology="{{ machine.technology }}"
+      data-status="{{ machine.status|lower }}"
+      data-slug="{{ machine.slug }}"
+    >
+      <div class="equipment-card__top">
+        <span
+          class="equipment-badge equipment-badge--{{ machine.technology|cut:' ' | lower | cut:'-' }}"
+          >{{ machine.technology }}</span
+        >
+        <span
+          class="equipment-status equipment-status--{{ machine.status|cut:' ' | lower | cut:'-' }}"
+          >{{ machine.status }}</span
+        >
+      </div>
+
+      <h2>{{ machine.name }}</h2>
+      <p class="equipment-card__summary">{{ machine.description }}</p>
+
+      <ul class="equipment-card__preview">
+        {% for item in machine.preview %}
+        <li><strong>{{ item.label }}:</strong> {{ item.value }}</li>
+        {% endfor %}
+      </ul>
+
+      <button
+        type="button"
+        class="equipment-card__button"
+        data-target="{{ machine.slug }}"
+      >
+        More details
+      </button>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="equipment-modal" id="equipment-modal" aria-hidden="true">
+  <div class="equipment-modal__backdrop" data-close="true"></div>
+  <div
+    class="equipment-modal__dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="equipment-modal-title"
+  >
+    <button
+      type="button"
+      class="equipment-modal__close"
+      aria-label="Close equipment details"
+    >
+      ×
+    </button>
+
+    <div class="equipment-modal__top">
+      <span class="equipment-badge" id="modal-technology">Technology</span>
+      <span class="equipment-status" id="modal-status">Status</span>
+    </div>
+
+    <h3 id="equipment-modal-title">Machine</h3>
+    <p id="equipment-modal-description"></p>
+
+    <div class="equipment-modal__grid" id="equipment-modal-specs"></div>
+  </div>
+</div>
+
+<script>
+  const equipmentData = {{ equipment_json|safe }};
+  const cards = [...document.querySelectorAll('.equipment-card')];
+  const searchInput = document.getElementById('equipment-search');
+  const filterButtons = [...document.querySelectorAll('.filter-btn')];
+  const modal = document.getElementById('equipment-modal');
+  const modalTitle = document.getElementById('equipment-modal-title');
+  const modalDescription = document.getElementById('equipment-modal-description');
+  const modalTechnology = document.getElementById('modal-technology');
+  const modalStatus = document.getElementById('modal-status');
+  const modalSpecs = document.getElementById('equipment-modal-specs');
+
+  let activeFilter = 'all';
+
+  function matchesQuery(card, query) {
+    if (!query) return true;
+    const text = `${card.dataset.name} ${card.dataset.technology}`.toLowerCase();
+    return text.includes(query);
+  }
+
+  function applyFilters() {
+    const query = (searchInput.value || '').trim().toLowerCase();
+
+    cards.forEach((card) => {
+      const matchesFilter = activeFilter === 'all' || card.dataset.technology === activeFilter;
+      const matchesText = matchesQuery(card, query);
+      card.hidden = !(matchesFilter && matchesText);
+    });
+  }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter;
+      filterButtons.forEach((btn) => btn.classList.toggle('is-active', btn === button));
+      applyFilters();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilters);
+
+  function openModal(machineSlug) {
+    const machine = equipmentData.find((item) => item.slug === machineSlug);
+    if (!machine) return;
+
+    modalTitle.textContent = machine.name;
+    modalDescription.textContent = machine.description;
+    modalTechnology.textContent = machine.technology;
+    modalStatus.textContent = machine.status;
+    modalStatus.className = `equipment-status equipment-status--${machine.status.toLowerCase().replace(/\s+/g, '-')}`;
+    modalTechnology.className = `equipment-badge equipment-badge--${machine.technology.toLowerCase().replace(/\s+/g, '-')}`;
+
+    modalSpecs.innerHTML = '';
+    machine.specs.forEach((item) => {
+      const spec = document.createElement('div');
+      spec.className = 'equipment-modal__spec';
+      spec.innerHTML = `
+        <span>${item.label}</span>
+        <strong>${item.value}</strong>
+      `;
+      modalSpecs.appendChild(spec);
+    });
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.querySelectorAll('.equipment-card__button').forEach((button) => {
+    button.addEventListener('click', () => openModal(button.dataset.target));
+  });
+
+  document.querySelector('.equipment-modal__close').addEventListener('click', closeModal);
+  document.querySelector('.equipment-modal__backdrop').addEventListener('click', closeModal);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
+</script>
+{% endblock %}

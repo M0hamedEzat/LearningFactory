@@ -17,25 +17,29 @@
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="/" aria-label="Learning Factory Center home">
-          <span class="brand-mark">LF</span>
+          <span class="brand-mark">Eltoukhy Learning Factory</span>
         </a>
-
-        <form class="site-search" action="/" method="get" role="search">
-          <label class="sr-only" for="site-search-input">Search the site</label>
-          <input
-            id="site-search-input"
-            name="q"
-            type="search"
-            placeholder="Search programs, labs, people"
-          />
-        </form>
 
         <nav class="site-nav" aria-label="Primary">
           <a href="/students/">Students</a>
-          <a href="#equipment">Equipment</a>
-          <a href="#enterprise">Enterprise</a>
-          <a href="/about/">About</a>
+          <a href="/equipment/">Equipment</a>
+{% comment %}           <a href="#enterprise">Enterprise</a>
+ {% endcomment %}          <a href="/about/">About</a>
         </nav>
+
+        <div class="site-header__actions">
+          {% if user.is_authenticated and user.profile.is_auc_verified %}
+            <a class="nav-cta nav-cta--primary" href="https://forms.gle/your-google-form-link" target="_blank" rel="noreferrer">
+              Request machine access
+            </a>
+            <a class="nav-cta nav-cta--ghost" href="{% url 'logout' %}">Log out</a>
+          {% elif user.is_authenticated %}
+            <span class="nav-cta nav-cta--ghost nav-cta--pending">Email pending verification</span>
+            <a class="nav-cta nav-cta--ghost" href="{% url 'logout' %}">Log out</a>
+          {% else %}
+            <a class="nav-cta nav-cta--primary" href="{% url 'login' %}">Log in with AUC</a>
+          {% endif %}
+        </div>
       </header>
 
       <main class="site-main">{% block content %}{% endblock %}</main>

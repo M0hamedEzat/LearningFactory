@@ -56,62 +56,8 @@ Students | Learning Factory Center{%endblock %} {% block content %}
   </div>
 </section>
 
-<section class="stack-section students-training" id="training">
-  <div class="section-intro section-intro--compact">
-    <p class="eyebrow">Get trained</p>
-    <h2>Follow the basic path before using tools</h2>
-  </div>
 
-  <div class="split-layout">
-    <div class="split-card">
-      <h3>Training checklist</h3>
-      <ol class="step-list">
-        {% for step in training_steps %}
-        <li>{{ step }}</li>
-        {% endfor %}
-      </ol>
-    </div>
-    <div class="split-card split-card--accent">
-      <h3>What to expect</h3>
-      <p>
-        Training is designed to be practical and short, with more specialized
-        instruction added when you move into a specific shop or machine area.
-      </p>
-    </div>
-  </div>
-</section>
 
-<section class="stack-section students-equipment" id="equipment">
-  <div class="section-intro section-intro--compact">
-    <p class="eyebrow">Equipment</p>
-    <h2>Tools and spaces you will use most</h2>
-  </div>
-
-  <div class="info-grid info-grid--three">
-    {% for item in equipment_cards %}
-    <article class="info-card info-card--soft">
-      <h3>{{ item.name }}</h3>
-      <p>{{ item.note }}</p>
-    </article>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="stack-section students-support" id="support">
-  <div class="section-intro section-intro--compact">
-    <p class="eyebrow">Support programs</p>
-    <h2>Built around class projects and longer pathways</h2>
-  </div>
-
-  <div class="support-grid">
-    {% for item in program_support %}
-    <article class="support-card">
-      <h3>{{ item.title }}</h3>
-      <p>{{ item.body }}</p>
-    </article>
-    {% endfor %}
-  </div>
-</section>
 
 <section class="stack-section students-forms" id="forms">
   <div class="section-intro section-intro--compact">

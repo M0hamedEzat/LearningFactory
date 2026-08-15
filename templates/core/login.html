@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}AUC Login | Learning Factory Center{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <div class="auth-card">
+    <p class="eyebrow">Access</p>
+    <h1>Log in with your AUC account</h1>
+    <p class="auth-copy">
+      Use your AUC email address to request access to the machines and equipment booking process.
+    </p>
+
+    {% if messages %}
+      <div class="auth-messages">
+        {% for message in messages %}
+          <p class="auth-message">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if verification_sent %}
+      <div class="auth-messages">
+        <p class="auth-message">A verification email has been sent to {{ email }}. Click the link in the message to confirm your AUC email and unlock the machine request form.</p>
+      </div>
+    {% endif %}
+
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      <label for="email">AUC email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        placeholder="name@aucegypt.edu"
+        value="{{ email|default:'' }}"
+        required
+      />
+      <button type="submit">Continue</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
